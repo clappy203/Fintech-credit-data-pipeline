@@ -1,0 +1,34 @@
+# Use official Python base image
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    POETRY_VERSION=2.1.3
+
+
+# Install system dependencies
+RUN apt-get update \
+    && apt-get install -y curl build-essential gcc \
+    && apt-get clean
+
+# Install Poetry
+RUN curl -sSL https://install.python-poetry.org | python3 - && \
+    poetry self update 2.1.3 && \
+    ln -s /root/.local/bin/poetry /usr/local/bin/poetry
+
+# Create working directory
+WORKDIR /app
+
+# Copy only pyproject.toml and poetry.lock first (for caching)
+COPY pyproject.toml poetry.lock* /app/
+
+# Install python dependencies via Poetry
+RUN poetry config virtualenvs.create false \
+    && poetry install --no-interaction --no-ansi
+
+# Copy application code
+COPY . /app/my_project
+
+# Run main command
+CMD ["python", "main.py"]

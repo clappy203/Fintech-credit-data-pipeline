@@ -1,0 +1,29 @@
+[project]
+name = "my-project"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "comaku-coder",email = "comaku@sandiego.edu"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv (>=1.1.0,<2.0.0)",
+    "pandas (>=2.2.3,<3.0.0)",
+    "kaggle (>=1.7.4.5,<2.0.0.0)",
+    "api (>=0.0.7,<0.0.8)",
+    "sqlalchemy (>=2.0.41,<3.0.0)",
+    "psycopg2 (>=2.9.10,<3.0.0)",
+    "docker (>=7.1.0,<8.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "my_project", from = "src"}]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+psycopg2-binary = "^2.9"
